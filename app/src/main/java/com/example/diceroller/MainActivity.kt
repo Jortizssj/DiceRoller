@@ -19,10 +19,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -69,13 +72,29 @@ fun DiceRollerApp() {
 
 @Composable
 fun DiceWithButtonAndImage(modifier: Modifier = Modifier) {
-    var diceImage by remember { mutableStateOf(R.drawable.dice_1) }
+    // Cada dado guarda su propia imagen
+    var dice1Image by remember { mutableStateOf(R.drawable.dice_1) }
+    var dice2Image by remember { mutableStateOf(R.drawable.dice_1) }
 
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Image(painter = painterResource(diceImage), contentDescription = "Dado")
-
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Image(
+                painter = painterResource(dice1Image),
+                contentDescription = "Dado 1",
+                modifier = Modifier.size(150.dp)
+            )
+            Image(
+                painter = painterResource(dice2Image),
+                contentDescription = "Dado 2",
+                modifier = Modifier.size(150.dp)
+            )
+        }
+        Spacer(modifier = Modifier.height(16.dp))
         Button(
-            onClick = { diceImage = getRandomDiceImage() },
+            onClick = {
+                dice1Image = getRandomDiceImage()
+                dice2Image = getRandomDiceImage()
+            },
         ) {
             Text(text = stringResource(R.string.roll), fontSize = 24.sp)
         }
